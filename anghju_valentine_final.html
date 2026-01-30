@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Anghju 💌 - Saint-Valentin</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #ffe6e6 0%, #ffcccb 50%, #ffb3ba 100%);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  gap:20px;
+  overflow-x:hidden;
+  position:relative;
+}
+.heart-bg {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.heart {
+  position:absolute;
+  width:14px;
+  height:14px;
+  background:#ff4d6d;
+  transform:rotate(45deg);
+  opacity:.2;
+  animation:float linear infinite;
+  filter:drop-shadow(0 4px 12px rgba(255,77,109,.3));
+}
+.heart:before,.heart:after {
+  content:"";
+  position:absolute;
+  width:14px;height:14px;
+  background:inherit;
+  border-radius:50%;
+}
+.heart:before{left:-7px;top:0;}
+.heart:after{top:-7px;left:0;}
+@keyframes float {
+  from{transform:translateY(100vh) rotate(45deg) scale(.8);}
+  to{transform:translateY(-30vh) rotate(405deg) scale(1.3);}
+}
+.card {
+  background:white;
+  border-radius:28px;
+  box-shadow:0 32px 90px rgba(0,0,0,.25);
+  max-width:420px;
+  width:100%;
+  overflow:hidden;
+  position:relative;
+  z-index:1;
+}
+.header {
+  background:linear-gradient(135deg,#ff4d6d 0%,#ff758f 100%);
+  color:white;
+  padding:35px 25px;
+  text-align:center;
+}
+.header h1 {
+  font-size:clamp(26px,7vw,36px);
+  font-weight:900;
+  margin-bottom:6px;
+  letter-spacing:-.5px;
+}
+.header p {
+  opacity:.95;
+  font-weight:500;
+  font-size:clamp(14px,3.5vw,16px);
+}
+.content {
+  padding:35px 28px;
+}
+.intro {
+  text-align:center;
+  margin-bottom:28px;
+}
+.intro h2 {
+  color:#ff4d6d;
+  font-size:clamp(22px,5.5vw,28px);
+  font-weight:800;
+  margin-bottom:12px;
+}
+.intro p {
+  color:#666;
+  line-height:1.65;
+  font-size:clamp(15px,3.8vw,17px);
+}
+.quiz-box {
+  background:linear-gradient(135deg,rgba(255,247,249,.95),rgba(255,240,244,.95));
+  border:2px solid #ffd1db;
+  border-radius:24px;
+  padding:28px;
+  margin-top:16px;
+  box-shadow:0 12px 35px rgba(255,77,109,.15);
+}
+.quiz-title {
+  font-size:clamp(17px,4.2vw,20px);
+  font-weight:800;
+  color:#d04e4e;
+  text-align:center;
+  margin-bottom:8px;
+}
+.progress {
+  background:white;
+  border:2px solid #ffd1db;
+  color:#ff4d6d;
+  padding:10px 18px;
+  border-radius:25px;
+  font-weight:700;
+  text-align:center;
+  margin-bottom:24px;
+  font-size:clamp(14px,3.5vw,16px);
+  box-shadow:0 6px 20px rgba(255,77,109,.12);
+}
+.question {
+  font-size:clamp(20px,5vw,26px);
+  font-weight:900;
+  text-align:center;
+  color:#2c2c2c;
+  margin:20px 0 16px;
+  line-height:1.3;
+}
+.hint {
+  color:#777;
+  font-style:italic;
+  text-align:center;
+  margin-bottom:28px;
+  font-size:clamp(14px,3.5vw,16px);
+}
+.btns {
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.btn {
+  flex:1;
+  min-width:135px;
+  padding:16px 24px;
+  border:none;
+  border-radius:20px;
+  font-size:clamp(15px,3.8vw,17px);
+  font-weight:800;
+  cursor:pointer;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 12px 32px rgba(0,0,0,.18);
+  position:relative;
+  overflow:hidden;
+}
+.btn:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.3),transparent);
+  opacity:0;
+  transition:opacity .3s;
+}
+.btn:hover:before {
+  opacity:1;
+}
+.btn:active {
+  transform:scale(.96);
+}
+.btn-yes {
+  background:linear-gradient(135deg,#28c76f 0%,#1faa59 100%);
+  color:white;
+}
+.btn-no {
+  background:white;
+  color:#d04e4e;
+  border:2px solid #ffd1db;
+}
+.btn-start {
+  background:linear-gradient(135deg,#ff4d6d 0%,#ff758f 100%);
+  color:white;
+}
+.result {
+  margin-top:24px;
+  padding:24px;
+  background:linear-gradient(135deg,#fff7f9,#fff0f4);
+  border:2px dashed #ff93a7;
+  border-radius:22px;
+  text-align:center;
+  display:none;
+  animation:pop 0.6s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes pop {
+  0%{opacity:0;transform:scale(.92) translateY(15px);}
+  100%{opacity:1;transform:scale(1) translateY(0);}
+}
+.result.show{display:block;}
+.result-title {
+  font-size:clamp(20px,5vw,26px);
+  color:#ff4d6d;
+  font-weight:900;
+  margin-bottom:12px;
+}
+.result-text {
+  color:#555;
+  line-height:1.65;
+  font-size:clamp(15px,3.8vw,17px);
+}
+@media (max-width:480px) {.card{margin:10px;}}
+@media (max-height:500px) and (orientation:landscape) {
+  body{flex-direction:column;padding:10px;}
+  .card{max-width:90vw;}
+}
+</style>
+</head>
+<body>
+<div class="heart-bg" id="hearts"></div>
+<div class="card">
+  <div class="header">
+    <h1>Pour Anghju 💌</h1>
+    <p>Saint-Valentin 2026 ❤️</p>
+  </div>
+  <div class="content">
+    <div class="intro">
+      <h2>Ma lettre d'amour</h2>
+      <p>
+        <strong>Anghju,</strong><br>
+        J'ai créé cette petite lettre juste pour toi.<br>
+        Réponds à mes questions mignonnes au feeling…<br>
+        <span style="color:#ff4d6d;font-weight:700;">et à la fin, une vraie question importante !</span>
+      </p>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-title">Petites questions 💕</div>
+      <div class="progress" id="progress">0/8</div>
+
+      <div id="startScreen">
+        <div style="font-size:clamp(42px,10vw,60px);margin:24px 0;">✨</div>
+        <p style="color:#666;margin-bottom:28px;font-size:clamp(15px,3.8vw,17px);">
+          Prête ? Appuie pour commencer !
+        </p>
+        <div class="btns">
+          <button class="btn btn-start" onclick="startQuiz()">Commencer 💖</button>
+        </div>
+      </div>
+
+      <div id="quizArea" style="display:none;">
+        <div class="question" id="questionText">Clique pour commencer</div>
+        <div class="hint" id="hintText"></div>
+        <div class="btns">
+          <button class="btn btn-yes" id="yesBtn" onclick="answerYes()" disabled>Oui ✨</button>
+          <button class="btn btn-no" id="noBtn" onclick="answerNo()" disabled>Non 🤔</button>
+        </div>
+
+        <div class="result" id="resultBox">
+          <div class="result-title" id="resultTitle">—</div>
+          <div class="result-text" id="resultText">—</div>
+          <div class="btns" id="finalButtons" style="display:none;">
+            <button class="btn btn-yes" onclick="finalYes()">OUI je veux 💖</button>
+            <button class="btn btn-no" onclick="finalNo()">Non (je tease) 😏</button>
+          </div>
+        </div>
+
+        <div class="btns">
+          <button class="btn btn-no" onclick="resetAll()" style="font-size:clamp(14px,3.5vw,16px);padding:14px 20px;">
+            🔄 Recommencer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {q:"Tu veux que je te fasse un câlin (très long) ?",h:"Promis, sans limite de durée 🤗"},
+  {q:"On se fait une soirée film + snack ensemble ?",h:"Je m'occupe du plaid 🍿"},
+  {q:"Tu me laisses t'appeler \"ma chance\" ?",h:"Au moins aujourd'hui 😌"},
+  {q:"Tu veux qu'on ait un petit rendez-vous cette semaine ?",h:"Même simple, juste nous 💑"},
+  {q:"Tu crois qu'on forme une super équipe ?",h:"Moi je vote oui 🤝"},
+  {q:"Je peux te voler un sourire maintenant ?",h:"C'est un hold-up mignon 😊"},
+  {q:"Question très sérieuse…",h:"Respire… elle arrive 💭"},
+  {q:"Anghju, veux-tu être ma Valentine ?",h:"Tu peux dire oui 💖",final:true}
+];
+let currentQ = 0;
+let dodges = 0;
+
+function createHearts(n=40) {
+  const hearts = document.getElementById('hearts');
+  hearts.innerHTML = '';
+  for(let i=0;i<n;i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = (Math.random()*100) + 'vw';
+    heart.style.animationDelay = (Math.random()*6) + 's';
+    heart.style.animationDuration = (15+Math.random()*10) + 's';
+    hearts.appendChild(heart);
+  }
+}
+createHearts(25);
+
+function startQuiz() {
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('quizArea').style.display = 'block';
+  currentQ = 0;
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('hintText').textContent = '';
+  document.getElementById('progress').textContent = (currentQ+1) + '/8';
+  document.getElementById('resultBox').classList.remove('show');
+  document.getElementById('yesBtn').disabled = false;
+  document.getElementById('noBtn').disabled = false;
+  document.getElementById('noBtn').style.position = 'relative';
+  document.getElementById('noBtn').style.left = '0';
+  dodges = 0;
+}
+
+function answerYes() {
+  const q = questions[currentQ];
+  const resultBox = document.getElementById('resultBox');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultText = document.getElementById('resultText');
+  const finalButtons = document.getElementById('finalButtons');
+
+  resultBox.classList.add('show');
+  document.getElementById('yesBtn').disabled = true;
+  document.getElementById('noBtn').disabled = true;
+
+  if(q.final) {
+    resultTitle.textContent = '💖 OUI ! 💖';
+    resultText.textContent = 'Merci Anghju… tu rends ma Saint-Valentin parfaite ! Je t\'aime 💕';
+    finalButtons.style.display = 'flex';
+    confetti();
+    createHearts(60);
+    return;
+  }
+
+  resultTitle.textContent = 'OUI ! ✨';
+  resultText.textContent = 'J\'ai souri comme un idiot 😄';
+
+  setTimeout(() => {
+    currentQ++;
+    if(currentQ < questions.length) showQuestion();
+  }, 1400);
+}
+
+function answerNo() {
+  const q = questions[currentQ];
+  const resultBox = document.getElementById('resultBox');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultText = document.getElementById('resultText');
+
+  resultBox.classList.add('show');
+  document.getElementById('yesBtn').disabled = true;
+  document.getElementById('noBtn').disabled = true;
+
+  if(q.final) {
+    resultTitle.textContent = '😅 Même si tu taquines…';
+    resultText.textContent = 'Je t\'aime quand même très fort Anghju 💕';
+    setTimeout(showQuestion, 2000);
+    return;
+  }
+
+  resultTitle.textContent = 'Je note… 😅';
+  resultText.textContent = 'Mais je continue !';
+
+  setTimeout(() => {
+    currentQ++;
+    if(currentQ < questions.length) showQuestion();
+  }, 1400);
+}
+
+function dodgeNoBtn() {
+  const noBtn = document.getElementById('noBtn');
+  const content = document.querySelector('.content');
+  const rect = content.getBoundingClientRect();
+
+  noBtn.style.position = 'absolute';
+  const x = 25 + Math.random() * (rect.width - 220);
+  const y = 250 + Math.random() * 350;
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+
+  dodges++;
+  document.getElementById('hintText').textContent = dodges < 3 ? 
+    'Le bouton Non esquive ! 😌' : 
+    'Il refuse de dire non 🙈';
+}
+
+document.getElementById('noBtn').addEventListener('mouseenter', dodgeNoBtn);
+
+function finalYes() {
+  document.getElementById('resultTitle').textContent = '🎉 PARFAIT ! 🎉';
+  document.getElementById('resultText').textContent = 'Tu es ma Valentine Anghju ! 💖💖💖';
+  confetti();
+}
+
+function finalNo() {
+  document.getElementById('resultTitle').textContent = '😏 Tu taquines !';
+  document.getElementById('resultText').textContent = 'Mais je sais que tu vas dire oui 💕';
+}
+
+function resetAll() {
+  document.getElementById('startScreen').style.display = 'block';
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('progress').textContent = '0/8';
+}
+
+function confetti() {
+  for(let i=0;i<80;i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.style.cssText = `position:fixed;left:${Math.random()*100}vw;top:-20px;
+        width:${6+Math.random()*12}px;height:${6+Math.random()*12}px;
+        background:${['#ff4d6d','#ff758f','#c471ed','#ffd700','#28c76f'][Math.floor(Math.random()*5)]};
+        pointer-events:none;z-index:999;animation:fall 3s linear forwards;`;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),3000);
+    }, i*40);
+  }
+}
+</script>
+</body>
+</html>
